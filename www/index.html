@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <!-- Required meta tags-->
+    <meta charset="utf-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <!-- Color theme for statusbar (Android only) -->
+    <meta name="theme-color" content="#2196f3">
+    <!-- Your app title -->
+    <title>Meus Lembretes</title>
+    <!-- Path to Framework7 Library Bundle CSS -->
+    <link rel="stylesheet" href="lib/framework7-bundle.min.css">
+    <!-- CSS PERSONALIZADO PARA MENU-->
+    <link rel="stylesheet" href="css/personalizado.css">
+    <!--Ícones Material Design-->
+    <link rel="stylesheet" href="css/materialdesignicons.min.css">
+
+
+</head>
+
+<body>
+    <!-- App root element -->
+    <div id="app">
+
+        <!-- Your main view, should have "view-main" class -->
+        <div class="view view-main">
+
+            <!-- Left Panel-->
+            <div class="panel panel-left panel-cover panel-resizable panel-init">
+                <!-- Custom Logo Area -->
+                <div class="panel-logo-container">
+                    <img src="img/logo.png" class="panel-logo" alt="Logo">
+                    <div class="panel-app-title">Meus Lembretes</div>
+                    <div class="panel-app-subtitle">Organize suas tarefas diárias</div>
+                </div>
+                
+                <div class="list no-margin no-hairlines no-hairlines-between no-chevron">
+                    <ul>
+                        <li>
+                            <a href="/" class="item-panel active link item-link item-content panel-close">
+                                <!-- ICONE -->
+                                <div class="item-media">
+                                    <i class="mdi mdi-home" style="color: #fff;"></i>
+                                </div>
+                                <!-- TEXTO E BADGE-->
+                                <div class="item-inner">
+                                    <div class="item-title">Inicial</div>
+                                    <div class="item-after"></div>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/listadetarefas/" class="link item-panel item-link item-content panel-close">
+                                <!-- ICONE -->
+                                <div class="item-media">
+                                    <i class="mdi mdi-link-variant" style="color: #fff;"></i>
+                                </div>
+                                <!-- TEXTO E BADGE-->
+                                <div class="item-inner">
+                                    <div class="item-title">Resumo de Lembretes</div>
+                                    <div class="item-after"></div>
+                                </div>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="/notificacoes/" class="link item-panel item-link item-content panel-close">
+                                <!-- ICONE -->
+                                <div class="item-media">
+                                    <i class="mdi mdi-bell" style="color: #fff;"></i>
+                                </div>
+                                <!-- TEXTO E BADGE-->
+                                <div class="item-inner">
+                                    <div class="item-title">Notificações</div>
+                                    <div id="notification-badge" class=" text-color-white badge color-blue">0</div>
+                                </div>
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- Exit Button Area -->
+                    <div class="block" style="margin-top: 40px; text-align: center;">
+                        <a href="#" class="button button-outline button-round color-white panel-close" id="btn-sair-app" style="border-color: rgba(255,255,255,0.3); color: #fff; text-transform: none; font-weight: bold; width: 80%; margin: 0 auto; display: flex; justify-content: center; align-items: center; gap: 10px; padding: 20px;">
+                            <i class="mdi mdi-exit-to-app" style="font-size: 20px;"></i> 
+                            Sair do App
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Initial Page, "data-name" contains page name -->
+            <div data-name="index" class="page" style="background-color: #12121c; color: #fff;">
+
+                <!-- Top Navbar -->
+                <div class="navbar no-shadow no-hairline" style="background: transparent; color: #fff;">
+                    <div class="navbar-bg" style="background: transparent;"></div>
+                    <div class="navbar-inner">
+                        <div class="left">
+                            <a href="#" data-panel=".panel-left" class="link panel-open text-color-white">
+                                <i class="mdi mdi-menu"></i>
+                            </a>
+                        </div>
+                        <div class="title" style="font-weight: bold;">Meus lembretes</div>
+                        <div class="right">
+                             <img src="img/logo.png" class="navbar-logo" alt="Logo" style="height: 48px; margin-right: 16px; filter: brightness(1.5);">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scrollable page content with Flexbox for sticky footer -->
+                <div class="page-content" style="padding-top: 80px; display: flex; flex-direction: column; min-height: 100vh; box-sizing: border-box;">
+                    
+                    <!-- Month Header -->
+                    <div class="separator-line" style="margin-top: 20px; margin-bottom: 0px;"></div>
+                    <div class="block no-margin-top no-margin-bottom" style="display: flex; justify-content: space-between; align-items: center; padding: 10px 16px;">
+                        <div id="calendar-month-display" style="font-size: 16px; font-weight: bold; letter-spacing: 1px; color: #8faec5;"></div>
+                        <div class="calendar-nav">
+                             <a href="#" id="calendar-prev" class="link"><i class="mdi mdi-chevron-left" style="color: #586980"></i></a>
+                             <a href="#" id="calendar-next" class="link"><i class="mdi mdi-chevron-right" style="color: #fff"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Horizontal Calendar Strip -->
+                    <div id="calendar-strip" class="calendar-strip block" style="margin-top: 5px; margin-bottom: 5px;">
+                        <!-- Dynamic Content will be injected here -->
+                    </div>
+                    <div class="separator-line" style="margin-bottom: 15px;"></div>
+
+                    <!-- Main Status -->
+                    <div class="block">
+                         <h1 id="current-day-title" style="margin: 0; font-size: 28px; font-weight: bold;"></h1>
+                         <p id="pending-tasks-subtitle" style="margin: 5px 0; color: #8faec5;">Você tem 0 tarefas pendentes</p>
+                    </div>
+
+                    <!-- Task List Container (Initially Hidden if empty) -->
+                    <div id="task-list-container" class="list media-list" style="display: none; margin-top: 20px;">
+                        <ul id="task-list-ul" style="background: transparent;">
+                            <!-- Tasks will be injected here -->
+                        </ul>
+                    </div>
+
+                    <!-- Progress Circle Area (Empty View) -->
+                    <div id="empty-view-container">
+                        <div class="block display-flex justify-content-center align-items-center" style="margin-top: 10px; margin-bottom: 15px; position: relative;">
+                             <!-- Glowing background effect -->
+                             <div class="glow-effect"></div>
+                             
+                             <!-- Circle -->
+                             <div class="progress-circle-container">
+                                  <i class="mdi mdi-check" style="font-size: 36px; color: #2d6cdf;"></i>
+                             </div>
+                        </div>
+
+                        <!-- Empty State Text -->
+                        <div class="block text-align-center empty-state" style="margin-top: 0;">
+                            <h2 style="margin: 0; font-size: 18px; font-weight: bold;">Tudo limpo por aqui!</h2>
+                            <p style="color: #8faec5 !important; line-height: 1.5; margin-top: 10px;">
+                                Nenhuma tarefa para hoje.<br>
+                                Aproveite seu dia livre ou planeje<br>
+                                algo novo.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- FAB -->
+                    <div class="fab fab-right-bottom fab-open-task">
+                        <a href="#">
+                           <i class="icon mdi mdi-plus" style="font-size: 32px; color: #fff;"></i>
+                        </a>
+                    </div>
+                    
+                    <!-- Footer -->
+                    <div class="footer-text">App criado por Nei o Bom em 24/12/25.</div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Path to Framework7 Library Bundle JS-->
+    <script type="text/javascript" src="lib/framework7-bundle.min.js"></script>
+	<!-- jQuery -->
+	<script type="text/javascript" src="lib/jquery-3.7.0.min.js"></script>	
+    <!-- Roteamento do app-->
+    <script type="text/javascript" src="js/routes.js"></script>
+    <script src="cordova.js"></script>
+</body>
+
+</html>

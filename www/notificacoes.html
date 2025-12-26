@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <!-- Required meta tags-->
+    <meta charset="utf-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <!-- Color theme for statusbar (Android only) -->
+    <meta name="theme-color" content="#2196f3">
+    <!-- Your app title -->
+    <title>My App</title>
+    <!-- Path to Framework7 Library Bundle CSS -->
+    <link rel="stylesheet" href="lib/framework7-bundle.min.css">
+    <!-- CSS PERSONALIZADO PARA MENU-->
+    <link rel="stylesheet" href="css/personalizado.css">
+    <!--Ícones Material Design-->
+    <link rel="stylesheet" href="css/materialdesignicons.min.css">
+
+
+</head>
+
+<body>
+    <!-- App root element -->
+    <div id="app">
+
+        <!-- Your main view, should have "view-main" class -->
+        <div class="view view-main">
+            <!-- Initial Page, "data-name" contains page name -->
+            <div data-name="notificacoes" class="page" style="background-color: #192033;">
+                <!-- Top Navbar -->
+                <div class="navbar no-shadow no-hairline" style="background: transparent; color: #fff;">
+                    <div class="navbar-bg" style="background: transparent;"></div>
+                    <div class="navbar-inner">
+                        <div class="left">
+                            <a href="#" data-panel=".panel-left" class="link panel-open text-color-white">
+                                <i class="mdi mdi-menu"></i>
+                            </a>
+                        </div>
+                        <div class="title" style="font-weight: bold;">Notificações</div>
+                        <div class="right">
+                             <img src="img/logo.png" class="navbar-logo" alt="Logo" style="height: 48px; margin-right: 16px; filter: brightness(1.5);">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scrollable page content with Flexbox for sticky footer -->
+                <div class="page-content" style="padding-top: 80px; display: flex; flex-direction: column; min-height: 100vh; box-sizing: border-box;">
+                    <div class="block text-align-center" style="margin-top: 50px;">
+                         <i class="mdi mdi-bell-off" style="font-size: 64px; color: #8faec5; opacity: 0.5;"></i>
+                         <p style="color: #fff; font-size: 18px; font-weight: bold; margin-top: 20px;">Nenhuma notificação</p>
+                         <p style="color: #8faec5;">Você não tem novas notificações no momento.</p>
+                    </div>
+                    
+                     <!-- Footer -->
+                    <div class="footer-text">App criado por Nei o Bom em 24/12/25.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Path to Framework7 Library Bundle JS-->
+    <script type="text/javascript" src="lib/framework7-bundle.min.js"></script>
+	<!-- jQuery -->
+	<script type="text/javascript" src="lib/jquery-3.7.0.min.js"></script>	
+    <!-- Roteamento do app-->
+    <script type="text/javascript" src="js/routes.js"></script>
+    <script src="cordova.js"></script>
+</body>
+
+</html>

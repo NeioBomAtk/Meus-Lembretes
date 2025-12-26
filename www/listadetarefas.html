@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <!-- Required meta tags-->
+    <meta charset="utf-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <!-- Color theme for statusbar (Android only) -->
+    <meta name="theme-color" content="#2196f3">
+    <!-- Your app title -->
+    <title>Lista de Tarefas</title>
+    <!-- Path to Framework7 Library Bundle CSS -->
+    <link rel="stylesheet" href="lib/framework7-bundle.min.css">
+    <!-- CSS PERSONALIZADO PARA MENU-->
+    <link rel="stylesheet" href="css/personalizado.css">
+    <!--Ícones Material Design-->
+    <link rel="stylesheet" href="css/materialdesignicons.min.css">
+</head>
+
+<body>
+    <!-- App root element -->
+    <div id="app">
+        <!-- Your main view, should have "view-main" class -->
+        <div class="view view-main">
+            <!-- Initial Page, "data-name" contains page name -->
+            <div data-name="listadetarefas" class="page" style="background-color: #192033;">
+                <!-- Top Navbar -->
+                <div class="navbar no-shadow no-hairline" style="background: transparent; color: #fff;">
+                    <div class="navbar-bg" style="background: transparent;"></div>
+                    <div class="navbar-inner">
+                        <div class="left">
+                            <a href="#" data-panel=".panel-left" class="link panel-open text-color-white">
+                                <i class="mdi mdi-menu"></i>
+                            </a>
+                        </div>
+                        <div class="title" style="font-weight: bold;">Resumo de Lembretes</div>
+                        <div class="right">
+                             <img src="img/logo.png" class="navbar-logo" alt="Logo" style="height: 48px; margin-right: 16px; filter: brightness(1.5);">
+                        </div>
+                    </div>
+                </div>
+                <!-- Scrollable page content with flex layout for footer positioning -->
+                <div class="page-content lista-tarefas-content" style="padding-top: 120px !important; display: flex; flex-direction: column; min-height: 100vh; box-sizing: border-box;">
+                    
+                    <!-- Dynamic Content Target -->
+                    <h2 style="color: #fff; font-size: 16px; font-weight: normal; margin: 0 16px 20px 16px; opacity: 0.8;">Digite aqui um breve resumo dos seus lembretes.</h2>
+                    <div id="task-list-destination" style="flex: 1; width: 100%;">
+                        <!-- JS injects here -->
+                    </div>
+                    
+                    <!-- Footer - Centered at bottom -->
+                    <div class="footer-text">App criado por Nei o Bom em 24/12/25.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Path to Framework7 Library Bundle JS-->
+    <script type="text/javascript" src="lib/framework7-bundle.min.js"></script>
+    <script type="text/javascript" src="lib/jquery-3.7.0.min.js"></script>
+    <script type="text/javascript" src="js/routes.js"></script>
+</body>
+
+</html>
